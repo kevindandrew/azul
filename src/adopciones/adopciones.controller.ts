@@ -20,8 +20,9 @@ import { UpdateAdopcionDto } from './dto/update-adopcion.dto.js';
 @UseGuards(JwtAuthGuard)
 @Controller('adopciones')
 export class AdopcionesController {
-  constructor(private readonly adopcionesService: AdopcionesService) {}
+  constructor(private readonly adopcionesService: AdopcionesService) { }
 
+  // Rol: ADMIN
   @UseGuards(RolesGuard)
   @Roles('ADMIN')
   @Get()
@@ -29,11 +30,13 @@ export class AdopcionesController {
     return this.adopcionesService.findAll();
   }
 
+  // LOGEADO
   @Get('mias')
   findMine(@CurrentUser() user: JwtPayload) {
     return this.adopcionesService.findMine(user.id);
   }
 
+  // LOGEADO
   @Post()
   create(
     @CurrentUser() user: JwtPayload,
@@ -45,6 +48,7 @@ export class AdopcionesController {
     );
   }
 
+  // Rol: ADMIN
   @UseGuards(RolesGuard)
   @Roles('ADMIN')
   @Patch(':id')

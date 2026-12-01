@@ -18,18 +18,20 @@ import { UpdatePerroDto } from './dto/update-perro.dto.js';
 
 @Controller('perros')
 export class PerrosController {
-  constructor(private readonly perrosService: PerrosService) {}
-
+  constructor(private readonly perrosService: PerrosService) { }
+  // PUBLICO
   @Get()
   findAll() {
     return this.perrosService.findAll();
   }
 
+  // PUBLICO
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.perrosService.findOne(id);
   }
 
+  // Rol: ADMIN
   @UseGuards(RolesGuard, JwtAuthGuard)
   @Roles('ADMIN')
   @Post()
@@ -37,6 +39,7 @@ export class PerrosController {
     return this.perrosService.create(createPerroDto);
   }
 
+  // Rol: ADMIN
   @UseGuards(RolesGuard, JwtAuthGuard)
   @Roles('ADMIN')
   @Patch(':id')
@@ -47,6 +50,7 @@ export class PerrosController {
     return this.perrosService.update(id, updatePerroDto);
   }
 
+  // Rol: ADMIN
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Delete(':id')

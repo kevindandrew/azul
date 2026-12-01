@@ -6,8 +6,9 @@ import type { JwtPayload } from '../auth/decorators/current-user.decorator.js';
 
 @Controller('users')
 export class UsersController {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(private readonly usersService: UsersService) { }
 
+  // LOGEADO
   @UseGuards(JwtAuthGuard)
   @Get('me')
   getProfile(@CurrentUser() user: JwtPayload) {

@@ -1,15 +1,15 @@
 import { ConflictException, Injectable } from '@nestjs/common';
-import * as bcrypt from 'bcryptjs';
+import bcrypt from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async create(createUserDto: CreateUserDto) {
     const existing = await this.findByEmail(createUserDto.email);
-    if (!existing) {
+    if (existing) {
       throw new ConflictException('El correo ya está registrado');
     }
 
@@ -35,7 +35,7 @@ export class UsersService {
     return user ? this.sanitize(user) : null;
   }
 
-  private sanitize(user: { password: string; [key: string]: unknown }) {
+  private sanitize(user: { password: string;[key: string]: unknown }) {
     const { password: _password, ...rest } = user;
     return rest;
   }
