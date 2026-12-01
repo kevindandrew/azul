@@ -30,14 +30,14 @@ export class PerrosController {
     return this.perrosService.findOne(id);
   }
 
-  @UseGuards(RolesGuard, JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Post()
   create(@Body() createPerroDto: CreatePerroDto) {
     return this.perrosService.create(createPerroDto);
   }
 
-  @UseGuards(RolesGuard, JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Patch(':id')
   update(

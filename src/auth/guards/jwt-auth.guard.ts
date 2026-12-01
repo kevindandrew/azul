@@ -28,7 +28,7 @@ export class JwtAuthGuard implements CanActivate {
     headers: Record<string, string | undefined>;
   }): string | undefined {
     const authHeader = request.headers.authorization;
-    const [type, token] = authHeader?.split(',') ?? [];
+    const [type, token] = authHeader?.split(' ') ?? [];
     return type === 'Bearer' ? token : undefined;
   }
 }
