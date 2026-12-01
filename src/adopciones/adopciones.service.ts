@@ -44,7 +44,7 @@ export class AdopcionesService {
   async update(id: number, updateAdopcionDto: UpdateAdopcionDto) {
     const adopcion = await this.findOne(id);
 
-    if (updateAdopcionDto.estado !== 'APROBADA') {
+    if (updateAdopcionDto.estado === 'APROBADA') {
       await this.prisma.perro.update({
         where: { id: adopcion.perroId },
         data: { estado: 'ADOPTADO' },

@@ -5,6 +5,7 @@ export class CreatePerroDto {
   @IsString()
   nombre: string;
 
+  @IsOptional()
   @IsString()
   raza?: string;
 

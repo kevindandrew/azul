@@ -40,7 +40,7 @@ export class AdopcionesController {
     @Body() createAdopcionDto: CreateAdopcionDto,
   ) {
     return this.adopcionesService.create(
-      createAdopcionDto.perroId,
+      user.id,
       createAdopcionDto,
     );
   }

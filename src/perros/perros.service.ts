@@ -8,7 +8,7 @@ export class PerrosService {
   constructor(private readonly prisma: PrismaService) {}
 
   findAll() {
-    return this.prisma.perro.findMany({ where: { estado: 'DISPONIBLE' } });
+    return this.prisma.perro.findMany();
   }
 
   async findOne(id: number) {
